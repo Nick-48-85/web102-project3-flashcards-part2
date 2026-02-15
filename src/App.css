@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  min-height: 100vh;
+  color: #e0e0e0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #b0b0c0;
+  margin-bottom: 12px;
+}
+
+.card-count {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ccc;
+  margin-bottom: 4px;
+}
+
+.streak-info {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ccc;
+}
+
+/* ---- Flashcard ---- */
+.flashcard-container {
+  width: 420px;
+  height: 260px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.flashcard-front {
+  background: linear-gradient(145deg, #1e1b4b, #312e81);
+  border: 2px solid #4f46e5;
+  box-shadow: 0 8px 32px rgba(79, 70, 229, 0.25);
+}
+
+.flashcard-back {
+  background: linear-gradient(145deg, #064e3b, #065f46);
+  border: 2px solid #10b981;
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.25);
+  transform: rotateY(180deg);
+}
+
+.card-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #a5b4fc;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.card-question {
+  font-size: 1.15rem;
+  color: #e0e7ff;
+  line-height: 1.5;
+}
+
+.card-answer {
+  font-size: 1.3rem;
+  color: #a7f3d0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---- Guess Section ---- */
+.guess-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.guess-section label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ccc;
+}
+
+.guess-input {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  border: 2px solid #555;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  width: 260px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.guess-input:focus {
+  border-color: #4f46e5;
+}
+
+.guess-input.correct {
+  border-color: #10b981;
+  background: #064e3b33;
+}
+
+.guess-input.incorrect {
+  border-color: #ef4444;
+  background: #7f1d1d33;
+}
+
+/* ---- Feedback ---- */
+.feedback-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.feedback-text.correct {
+  color: #10b981;
+}
+
+.feedback-text.incorrect {
+  color: #ef4444;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.submit-btn {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.submit-btn:hover {
+  background: #4338ca;
+}
+
+.nav-section {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.nav-btn {
+  background: #1e1b4b;
+  color: #e0e7ff;
+  border: 2px solid #4f46e5;
+  width: 48px;
+  height: 42px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover:not(.disabled) {
+  background: #4f46e5;
+}
+
+.nav-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: #555;
+}
+
+.shuffle-btn {
+  background: #1e1b4b;
+  color: #e0e7ff;
+  border: 2px solid #4f46e5;
+}
+
+.shuffle-btn:hover {
+  background: #4f46e5;
+}
+
+.master-btn {
+  background: #064e3b;
+  color: #a7f3d0;
+  border: 2px solid #10b981;
+}
+
+.master-btn:hover:not(:disabled) {
+  background: #10b981;
+  color: #fff;
+}
+
+.master-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---- Mastered Section ---- */
+.mastered-section {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.mastered-section h3 {
+  font-size: 1rem;
+  color: #10b981;
+  margin-bottom: 8px;
+}
+
+.mastered-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.mastered-tag {
+  background: #064e3b;
+  color: #a7f3d0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  border: 1px solid #10b981;
+}
+
+/* ---- Student Info ---- */
+.student-info {
+  margin-top: 30px;
+  color: #666;
+  font-size: 0.85rem;
+}
